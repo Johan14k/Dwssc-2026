@@ -1,15 +1,8 @@
-// Importando modulos de express
-import express from 'express';
+import express from "express";
+import { renderHome } from "./home.controller.js";
 
-// Importando la accion que quiero enrutar
-import renderHome from './home.controller.js';
+const homeRouter = express.Router();
 
-// Creando un enrutador de express
-const router = express.Router();
+homeRouter.get("/", renderHome);
 
-// Enrutando Action Methods del controlador Home
-
-// GET "/"
-router.get('/', renderHome);
-
-export default router;
+export default homeRouter;
