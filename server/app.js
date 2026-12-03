@@ -20,13 +20,9 @@ import { registerViteHelper } from './LIB/vite.js';
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './LIB/handlebars.js';
 
-// Importa los enrutadores nombrados desde routes/index.js
+// Importa el enrutador maestro desde routes/index.js
 // eslint-disable-next-line import-x/no-useless-path-segments
-import { homeRouter, diagRouter } from './routes/index.js';
-
-// Importa el enrutador que controlará todo lo relacionado con usuarios
- 
-import usersRouter from './routes/users.js';
+import { addRoutes } from './routes/index.js';
 
 // Importamos LIB/winston.js
 import logger from './LIB/winston.js';
@@ -55,7 +51,7 @@ app.use(
     stream: {
       write: (msg) => logger.info(msg.trim()),
     },
-  })
+  }),
 );
 
 // Le decimos a la aplicación que entienda y procese los datos en JSON
@@ -78,17 +74,9 @@ app.use(express.static(path.join(import.meta.dirname, 'public')));
 
 // --- Definición de las Rutas ---
 
-// Registramos las rutas de la aplicación
+// Registramos las rutas de la aplicación mediante el enrutador maestro
 logger.info('🛣️ Registrando rutas');
-app.use('/', homeRouter);
-
-// Se enruta solo si estamos en modo dev
-if (process.env.NODE_ENV !== 'production') {
-  app.use('/', diagRouter);
-}
-
-// Cuando alguien visite '/users', usa el enrutador de usuarios
-app.use('/users', usersRouter);
+addRoutes(app);
 
 // --- Manejo de Errores ---
 
@@ -103,10 +91,13 @@ app.use((err, req, res, _next) => {
   res.locals.message = err.message;
 
   // Muestra los detalles del error solo si estamos desarrollando
-  res.locals.error = req.app.get('env') === 'development' ? {
-    status: err.status || 500,
-    stack: err.stack
-  } : {};
+  res.locals.error =
+    req.app.get('env') === 'development'
+      ? {
+          status: err.status || 500,
+          stack: err.stack,
+        }
+      : {};
 
   // Define el código de estado HTTP
   res.status(err.status || 500);

@@ -9,8 +9,8 @@ import DailyRotateFile from 'winston-daily-rotate-file';
 
 // Destructuración utiles de format
 const { combine, timestamp, label, printf, colorize, prettyPrint } = format;
-
 // Creando variable del directorio raiz
+// eslint-disable-next-line no-underscore-dangle
 const __rootdir = path.resolve(process.cwd());
 
 // Creando directorio de Logs
@@ -28,12 +28,12 @@ const colors = {
   debug: 'blue',
 };
 
-//Agregando ese esquema a winston 
+//Agregando ese esquema a winston
 winston.addColors(colors);
 
 //Creando plantillas para los formatos
 
-//Formato de consola 
+//Formato de consola
 const myConsoleFormat = combine(
   //Colores del fomrato
   colorize({ all: true }),
@@ -41,18 +41,18 @@ const myConsoleFormat = combine(
   label({ label: '📢' }),
   //Agregando fechas
   timestamp({ format: 'DD-MM-YYYY HH:mm:ss' }),
-  //Funcion de impresion 
-  printf((info) => `${info.level} ⚤ ${info.label} ⚤ ${info.timestamp} ⚤ ${info.message}`)
+  //Funcion de impresion
+  printf((info) => `${info.level} ⚤ ${info.label} ⚤ ${info.timestamp} ⚤ ${info.message}`),
 );
 
 //Formato para los archivos JSON
 const myFileFormat = combine(
-  //Retirar colorizacion 
+  //Retirar colorizacion
   format.uncolorize(),
   //Agregar Fecha ISO
   timestamp(),
   //Salida
-  format.json()
+  format.json(),
 );
 
 //Construyendo y configurando transportes
@@ -77,7 +77,7 @@ const options = {
     format: combine(
       format.uncolorize(),
       timestamp({ format: 'DD-MM-YYYY HH:mm:ss' }),
-      prettyPrint()
+      prettyPrint(),
     ),
   },
   dailyRotateFile: {
@@ -111,6 +111,6 @@ const logger = winston.createLogger({
   ],
   exitOnError: false,
 });
- 
+
 //Exportamos
 export default logger;

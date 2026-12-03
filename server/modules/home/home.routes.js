@@ -1,8 +1,8 @@
-import express from "express";
-import { renderHome } from "./home.controller.js";
+import express from 'express';
+import { renderHome } from './home.controller.js';
 
 const homeRouter = express.Router();
 
-homeRouter.get("/", renderHome);
+homeRouter.get('/', renderHome);
 
 export default homeRouter;

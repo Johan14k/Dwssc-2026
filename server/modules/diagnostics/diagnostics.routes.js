@@ -1,9 +1,5 @@
 import express from 'express';
-import {
-  testLogs,
-  testException,
-  testRejection,
-} from './diagnostics.controller.js';
+import { testLogs, testException, testRejection } from './diagnostics.controller.js';
 
 const diagRouter = express.Router();
 

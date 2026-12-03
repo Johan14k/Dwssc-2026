@@ -61,13 +61,14 @@ export default defineConfig([
         'error',
         { devDependencies: [] },
       ],
+      'import-x/prefer-default-export': 'off',
     },
   },
   {
     files: ['src/**/*.{js,mjs}'],
     rules: {
-      'no-console': ['warn', { allow: ['warn', 'error', 'info'] }]
-    }
+      'no-console': ['warn', { allow: ['warn', 'error', 'info'] }],
+    },
   },
   // Siempre al final: desactiva reglas que chocan con Prettier
   prettier,
